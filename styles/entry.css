@@ -1,0 +1,18 @@
+/* Entry — entry point of the stylesheets:
+  declares the layer order,
+  imports the framework layers,
+  offers an opt-in layout-debug outline */
+
+/* priority (low → high):
+  tokens < elements < assets < utilities */
+@layer tokens, elements, assets, utilities;
+
+@import url('tokens.css')       layer(tokens);
+@import url('elements.css')     layer(elements);
+@import url('assets.css')       layer(assets);
+@import url('utilities.css')    layer(utilities);
+
+/* opt-in debug utility:
+  add `debug` to <body> to outline every element;
+  unlayered and !important on purpose, so it beats every other rule */
+body.debug, body.debug * { outline: 1px solid red !important; }
