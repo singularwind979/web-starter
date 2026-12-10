@@ -33,10 +33,25 @@ npm run watch
 ├── index.html            # Markup page entry point
 ├── styles/
 │   ├── entry.css         # Stylesheet framework entry point
-│   ├── tokens.css        # Design tokens
-│   ├── elements.css      # Defaults for bare elements and their states
-│   ├── assets.css        # Icon base, glyphs, and font families
-│   └── utilities.css     # Color, typography, box, and layout utilities
+│   ├── tokens/           # Design tokens, split by value domain
+│   │   ├── boxes.css     #   unit/scale, space/size, line/corner, shadow
+│   │   ├── typos.css     #   font steps, leading, tracking, weight
+│   │   ├── colors.css    #   color ramps and semantic roles
+│   │   ├── fonts.css     #   family stacks and appearance slots
+│   │   ├── icons.css     #   icon font, size, and variation
+│   │   └── layouts.css   #   placeholder for future layout tokens
+│   ├── elements/         # Defaults for bare elements, split by role
+│   │   ├── base.css      #   reset and body canvas
+│   │   ├── content.css   #   media, typography, tables, lists
+│   │   └── interactive.css # links, buttons, inputs, and their states
+│   ├── assets/           # Resource classes, split by resource
+│   │   ├── fonts.css     #   .font-* family classes
+│   │   └── icons.css     #   .icon-* base and glyph map
+│   └── utilities/        # Single-purpose classes, split by operation
+│       ├── colors.css    #   background, text, and border color
+│       ├── typos.css     #   size, style, align, case, decoration
+│       ├── boxes.css     #   sizing, spacing, edge, radius, shadow
+│       └── layouts.css   #   position, inset, flex, grid, gap, align
 ├── assets/
 │   ├── fonts/            # Font files
 │   └── icons/            # Icon files
