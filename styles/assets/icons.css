@@ -1,12 +1,10 @@
-/* Assets — icon and font family classes.
-  Icon base and glyph map, plus the font-family classes. Family tokens live in
-  tokens.css. */
+/* Assets — icon classes.
+  Icon tokens live in tokens/icons.css. */
 
-/* icons:
-  each icon-* class draws its glyph through a ::before ligature */
+/* icon base: each icon-* class draws its glyph through a ::before ligature */
 :where([class^="icon-"], [class*=" icon-"])::before {
-  font-family: "Material Symbols Outlined";
-  font-size: 1.25em;
+  font-family: var(--icon-family);
+  font-size: var(--icon-size);
   font-style: normal;
   font-weight: normal;
   line-height: 1;
@@ -16,7 +14,11 @@
   white-space: nowrap;
   font-feature-settings: "liga";
   -webkit-font-smoothing: antialiased;
-  font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+  font-variation-settings:
+    "FILL" var(--icon-fill),
+    "wght" var(--icon-weight),
+    "GRAD" var(--icon-grade),
+    "opsz" var(--icon-optical-size);
   vertical-align: -0.125em;
 }
 
@@ -48,22 +50,3 @@
 .icon-support_agent::before  { content: "support_agent"; }
 .icon-task_alt::before       { content: "task_alt"; }
 .icon-upload::before         { content: "upload"; }
-
-/* family — base families, then each appearance slot under the base family it
-   falls back to */
-.font-serif { font-family: var(--font-serif); }
-.font-sans { font-family: var(--font-sans); }
-.font-mono { font-family: var(--font-mono); }
-
-/* serif variations */
-.font-gothic { font-family: var(--font-gothic); }
-.font-script { font-family: var(--font-script); }
-
-/* sans variations */
-.font-hand { font-family: var(--font-hand); }
-.font-pen { font-family: var(--font-pen); }
-.font-block { font-family: var(--font-block); }
-
-/* mono variations */
-.font-pixel { font-family: var(--font-pixel); }
-.font-crt { font-family: var(--font-crt); }
