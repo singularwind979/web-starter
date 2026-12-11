@@ -22,6 +22,11 @@
   vertical-align: -0.125em;
 }
 
+/* labelled icons get a small gap; icon-only controls stay centered */
+:where([class^="icon-"], [class*=" icon-"]):not(:empty)::before {
+  margin-inline-end: 0.35em;
+}
+
 /* glyphs — each icon-* class maps to a Material Symbols name */
 .icon-add::before            { content: "add"; }
 .icon-chat::before           { content: "chat"; }
