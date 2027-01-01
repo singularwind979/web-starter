@@ -18,11 +18,24 @@
     "node": ">=26"
   },
   "scripts": {
-    "build": "tsc",
-    "watch": "tsc --watch",
-    "typecheck": "tsc --noEmit"
+    "dev": "tsc --watch",
+    "build": "npm run clean && tsc",
+    "clean": "rm -rf dist",
+    "type": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --check .",
+    "format:fix": "prettier --write .",
+    "check": "npm run type && npm run lint && npm run format",
+    "fix": "npm run lint:fix && npm run format:fix"
   },
   "devDependencies": {
-    "typescript": "^7.0.2"
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "jiti": "^2.7.0",
+    "prettier": "^3.10.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.79.0"
   }
 }
